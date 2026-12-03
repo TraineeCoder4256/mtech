@@ -7,6 +7,11 @@ tallies and the easy tally items, 1.2 sources, 1.3 multi-filter tallies,
 1.4 geometry, 1.5 the medium tally items; renumbered 29 Oct 2026); the
 last counts pushes within it.
 
+## v2.2.6 (3 Dec 2026): blueprint version check
+
+No code change. The blueprint's start-up check now expects `VERSION` 2.2.6
+(it said 2.2.4, which v2.2.5 had already moved past). GAPS.md is unchanged.
+
 ## v2.2.5 (3 Dec 2026): blueprint for a local-git build
 
 No code change. `V3_BLUEPRINT.md` now tells the implementer to work in local

@@ -34,12 +34,13 @@ Today, at v2.2.x:
 ### 0.2 Rules of the repository (never break these)
 
 1. **Local git only.** Before any change, check the working tree is clean
-   (`git status`) and that `gmc3d/VERSION` reads `2.2.4`, then create a new
+   (`git status`) and that `gmc3d/VERSION` reads `2.2.6` (the version that
+   carries this file; the code is unchanged since 2.2.4), then create a new
    local branch from where you are and work only on it:
 
    ```
    git status                      # must be clean; stop and ask if not
-   cat gmc3d/VERSION               # must read 2.2.4
+   cat gmc3d/VERSION               # must read 2.2.6
    git switch -c v3-multigroup     # new local branch
    ```
 
