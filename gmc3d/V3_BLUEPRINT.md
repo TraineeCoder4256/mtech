@@ -1,8 +1,10 @@
 # gmc3d v3 blueprint: multigroup energy and mixtures
 
 Approved by Phani on 3 Dec 2026, from the Stage 3 master plan
-(https://claude.ai/artifact/8bCAGrRCDC4JEy1bbLuHzt). Code base: branch
-`3d-gmc` at v2.2.4 (one energy group, balls working, models m2.1 accepted).
+(https://claude.ai/artifact/8bCAGrRCDC4JEy1bbLuHzt). Code base: the repo
+as it stands at v2.2.4 (one energy group, balls working, models m2.1
+accepted). The work is done in **local git only** (section 0.2): nothing is
+pushed to GitHub.
 
 This file is written so that **any engineer or AI model can build v3 from it
 alone**. It says what to build, where in the code, which invariants must hold,
@@ -31,9 +33,21 @@ Today, at v2.2.x:
 
 ### 0.2 Rules of the repository (never break these)
 
-1. Work only on branch `3d-gmc`. Never touch `main`. No pull requests. Never
-   force-push. Fetch and rebase before every push.
-2. **Every push carries a version:** `gmc3d/VERSION`, a `gmc3d/CHANGELOG.md`
+1. **Local git only.** Before any change, check the working tree is clean
+   (`git status`) and that `gmc3d/VERSION` reads `2.2.4`, then create a new
+   local branch from where you are and work only on it:
+
+   ```
+   git status                      # must be clean; stop and ask if not
+   cat gmc3d/VERSION               # must read 2.2.4
+   git switch -c v3-multigroup     # new local branch
+   ```
+
+   Commit on `v3-multigroup` as you go. Never `git push`, never add or change
+   a remote, never commit to `main` or `3d-gmc`, never rewrite history
+   (`rebase`, `commit --amend`, `reset --hard`) on commits already made.
+   Phani decides later how this branch reaches GitHub.
+2. **Every version commit carries a version:** `gmc3d/VERSION`, a `gmc3d/CHANGELOG.md`
    entry, and an updated `gmc3d/GAPS.md` (what this version still refuses or
    ignores). v3.0 is `3.0.0`; fixes inside it are `3.0.1`, etc.
 3. Ownership: `ball/models/` belongs to the Development track. Everything else
@@ -44,8 +58,8 @@ Today, at v2.2.x:
 5. Every report gives what was run, the raw numbers, the diagnosis, and what
    stopped it there. Speed is quoted only from the same session, median of 3
    seeds, with the OpenMC mode named.
-6. Never commit model weights (`models/` is gitignored; they live in
-   `/mnt/project-files/models/`).
+6. Never commit model weights (`models/` is gitignored; keep them outside
+   git, e.g. under `data/models/`).
 
 ### 0.3 Environment
 
@@ -83,7 +97,7 @@ Today, at v2.2.x:
 
 ## 1. Stage 3 at a glance
 
-| Push | Delivers | Owner |
+| Version | Delivers | Owner |
 | --- | --- | --- |
 | **v3.0** | G-group plain Monte Carlo, **mixtures (nuclide sums)**, `Cell.density`, per-group tallies and sources; balls off at G > 1; `run.py mgcheck` | Innovation |
 | v3.1 | Design B ball step with the exact walk; collisions-replaced counters; **go/no-go report** | Innovation |
@@ -404,7 +418,7 @@ property of the library); `README.md` gains a multigroup paragraph;
 seeds and save every tally to `gmc3d/tests/baseline_v2.2.4.npz`. `*.npz` is
 gitignored repo-wide (`.gitignore` line 10): add the line
 `!gmc3d/tests/baseline_*.npz` to `.gitignore`, or store it as JSON. Commit it
-in the first v3.0 commit.
+on the local `v3-multigroup` branch as the first commit of v3.0.
 
 ### 2.6 Risks specific to v3.0
 
@@ -481,6 +495,8 @@ Limits, written into GAPS.md:
 ## 4. v3.0 checklist for the implementer
 
 1. Read `README.md`, `GAPS.md`, `ACCEPTED_INPUTS.md`, `handover/HANDOVER.md`.
+   Then create the local branch (section 0.2, rule 1): `git switch -c
+   v3-multigroup`.
 2. Create the D2 baseline (section 2.5) and commit it with the `.gitignore`
    exception.
 3. WP1 + WP1b + WP1c + WP2 + WP3. Delete the Numba cache. Run D2 on `slab`,
@@ -490,7 +506,8 @@ Limits, written into GAPS.md:
 6. WP4, WP5, WP6, WP7.
 7. WP9 mgcheck; run D1, D4, D5, D6, D7, D8.
 8. `pytest tests -q`.
-9. WP10 docs, version 3.0.0, push to `3d-gmc`.
+9. WP10 docs, version 3.0.0, committed on the local `v3-multigroup` branch
+   (`git tag v3.0.0` locally). Do not push.
 10. Report to Phani: what was run, the tables, what failed and why, what is
     left in GAPS.md.
 
@@ -587,7 +604,7 @@ CPU and GPU rows; the final collisions-replaced table; the SRS done line.
 
 ## 6. Benchmarks (for the thesis)
 
-- One group (fits v2.2 already, separate push if Phani asks): Reed's 5-region
+- One group (fits v2.2 already, separate version if Phani asks): Reed's 5-region
   slab; Kobayashi problems 1-3, cases (i) and (ii). Specification and
   reference tables: NEA/NSC/DOC(2000)4,
   https://cms.oecd-nea.org/upload/docs/application/pdf/2020-01/nsc-doc2000-4.pdf.

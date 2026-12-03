@@ -7,6 +7,13 @@ tallies and the easy tally items, 1.2 sources, 1.3 multi-filter tallies,
 1.4 geometry, 1.5 the medium tally items; renumbered 29 Oct 2026); the
 last counts pushes within it.
 
+## v2.2.5 (3 Dec 2026): blueprint for a local-git build
+
+No code change. `V3_BLUEPRINT.md` now tells the implementer to work in local
+git only: check the tree is clean at 2.2.4, create a local branch
+`v3-multigroup`, commit there, never push or touch a remote. GAPS.md is
+unchanged.
+
 ## v2.2.4 (3 Dec 2026): Stage 3 blueprint
 
 No code change. `V3_BLUEPRINT.md` is the implementation spec for Stage 3
