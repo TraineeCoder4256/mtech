@@ -7,6 +7,17 @@ tallies and the easy tally items, 1.2 sources, 1.3 multi-filter tallies,
 1.4 geometry, 1.5 the medium tally items; renumbered 29 Oct 2026); the
 last counts pushes within it.
 
+## v2.2.4 (3 Dec 2026): Stage 3 blueprint
+
+No code change. `V3_BLUEPRINT.md` is the implementation spec for Stage 3
+(multigroup), written so any developer or model can build it without
+Claude's memory: v3.0 plain-MC multigroup work packages WP1-WP10 (with
+WP1b nuclide mixtures summed as OpenMC MG does at start-up, and WP1c
+`Cell.density`), done-tests D1-D9, the exact mixture rule with OpenMC
+v0.16.0 source references, and specs for v3.1-v3.5 (the Design B ball
+step and its model). GAPS.md now records a gap found while writing it:
+OpenMC `Cell.density` is silently ignored.
+
 ## v2.2.3 (20 Nov 2026): handover notes
 
 No code change. The project is moving to another AI, so `handover/` now

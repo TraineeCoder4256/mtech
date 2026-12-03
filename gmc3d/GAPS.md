@@ -54,6 +54,7 @@ list (`CHANGELOG.md`); every one is checked against OpenMC by
 | `CompiledSource` (user C++ code) | refused | - | no: it is someone else's compiled program, which a Python code cannot run | stays refused |
 | The `events` score | refused, by design: it counts how a code transports, not the problem, so no two codes agree on it | - | no | stays refused |
 | OpenMC settings that change noise or run length only (survival biasing, weight windows, cutoffs, `max_lost_particles`, ...) | warned by name; the expected answer is the same | M+ (weight windows) | no at ball exits; splitting inside a ball is impossible without seeing the walk | later |
+| OpenMC `Cell.density` (per-cell density multiplier, read as `density_mult` in OpenMC's cross-section lookup) | **silently ignored** (found 2 Dec 2026): the cell's material is used at its own density, so the answer is wrong for any cell that sets it | S | no | v3.0 WP1c in `V3_BLUEPRINT.md` (derived materials); until then do not use it |
 | Tally `estimator` collision or analog | warned: scored by track length (same expected answer, other noise) | - | no; a collision estimator inside a ball would be a method question | - |
 
 ### 1c. Right answer, slower (method limits)

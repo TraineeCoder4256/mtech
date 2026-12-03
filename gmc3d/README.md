@@ -5,7 +5,8 @@ New here? Start with `handover/HANDOVER.md`.
 Version: see `VERSION`; what each version changed is in `CHANGELOG.md`;
 what is still left out (and whether it is refused or silently ignored) is
 in `GAPS.md`, updated with every version; the remaining version 1 work is
-in `V1_PLAN.md`.
+in `V1_PLAN.md`; the build spec for Stage 3 (multigroup, v3.0-v3.5) is
+`V3_BLUEPRINT.md`.
 
 Status: **Stage 1 built** (any CSG geometry, one energy group, isotropic
 scattering, fixed source); **Stage 2 started** (v2.0: anisotropic
