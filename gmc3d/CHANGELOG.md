@@ -7,6 +7,13 @@ tallies and the easy tally items, 1.2 sources, 1.3 multi-filter tallies,
 1.4 geometry, 1.5 the medium tally items; renumbered 29 Oct 2026); the
 last counts pushes within it.
 
+## v2.2.8 (4 Dec 2026): collisions-replaced is a report figure
+
+No code change. Blueprint decision 1 clarified: the ">= 3 collisions
+replaced per step" condition is judged per (material, group) on
+mgreflector and mgmix, and never fails a problem (mg8 averaged 2.18 by
+design). GAPS.md is unchanged.
+
 ## v2.2.7 (4 Dec 2026): v3.2 decisions in the blueprint
 
 No code change. `V3_BLUEPRINT.md` section 5.3a records the v3.2 decisions

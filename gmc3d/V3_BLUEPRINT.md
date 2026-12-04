@@ -587,6 +587,12 @@ its stated condition fails; then stop and ask Phani.
    most, the mean collisions replaced per step is >= 3. If the last one
    fails on most of the flux-carrying groups, Design B cannot pay for
    itself: stop and bring Design A to Phani (decision 12).
+   The collisions number is a **report figure for Phani, not a pass/fail
+   check of any problem**, and it is judged on the realistic problems
+   (mgreflector, mgmix) per (material, group), not on mg8 or mg2: those
+   are synthetic tests built to span q from 0.5 up, so a low average there
+   is expected (4 Dec 2026: mg8 averaged 2.18; correctness checks decide
+   mg8).
 2. **Mesh policy: cap now, multigroup profile table later. No walk-point
    output.** The model never has to expose a point of the walk: v1/v2 do
    not either. The profile rule needs only s from the model; the position
