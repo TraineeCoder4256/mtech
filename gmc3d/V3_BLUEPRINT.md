@@ -576,6 +576,76 @@ pure in-group (q = 1) walk before it exits.
     tolerance, values set from v3.1's numbers).
 - Done when: data reduces to v2 at q = 1; gate3 passes the exact walk itself.
 
+### 5.3a v3.2 decisions (Phani asked Innovation to take these, 4 Dec 2026)
+
+Taken from the implementer's "Decisions v3.2" list. Each is final unless
+its stated condition fails; then stop and ask Phani.
+
+1. **v3.1 go/no-go: conditional GO for Design B.** Conditions, all from the
+   v3.1 report: exact-walk balls pass mgcheck on every v3.0 problem; q = 1
+   is bit-identical to v2; and in the material/group pairs where balls fire
+   most, the mean collisions replaced per step is >= 3. If the last one
+   fails on most of the flux-carrying groups, Design B cannot pay for
+   itself: stop and bring Design A to Phani (decision 12).
+2. **Mesh policy: cap now, multigroup profile table later. No walk-point
+   output.** The model never has to expose a point of the walk: v1/v2 do
+   not either. The profile rule needs only s from the model; the position
+   comes from a table. For Design B that table must answer "where is a walk
+   still inside the ball AND still in its group at path length l", i.e.
+   Q(r | l, R, q), built from exact Design B walks with an isotropic
+   in-group law (`ball/profile.py` gains a q axis; `checks/mesh_profile.py`
+   is re-run per q). So it is **not** an interface change and does not
+   block interface v3. v3.2-v3.4 use the cap (a ball in a mesh-tallied
+   region is held to one voxel). The q-axis table is its own version after
+   v3.4 and before the v3.5 race (shielding results are flux maps, so the
+   race needs full-size balls). Anisotropic in-group laws stay capped in
+   meshes, as in v2. GAPS.md records the cap until then.
+3. **Interface v3 outputs.** First the event (0 escape, 1 out-scatter).
+   - Escape: (cos_n, mu, phi, s), exactly interface v2, phi in [0, pi].
+   - Out-scatter, 5 numbers: (rho = r/R, cos_p, cos_d, phi_d, s).
+     cos_p = cosine between the start direction u0 and the collision
+     point's position vector; cos_d = cosine between u0 and the direction of
+     the flight that ended at that collision; phi_d in [0, pi] = angle of
+     that direction about u0, measured from the (u0, position) plane.
+     The position's own azimuth about u0 is uniform and the mirror sign of
+     phi_d is +/- with probability 1/2, both by symmetry: **the driver draws
+     them, the model does not**. Plain MC then samples g2 and the new
+     direction from the g -> g2 law about the pre-collision direction.
+   - All angles in [0, pi]; the encoding (logit etc.) is the model's choice.
+4. **Inputs: as written,** log R, log(1 - q), g1..g12 of the in-group
+   g -> g law normalised by its l = 0 term (14 inputs). R range as
+   interface v2 (`ball/interface.py` INPUTS["R"]).
+5. **gate3 rule:** the v2 two-condition rule. A check fails only if
+   |z| > 3.29 AND the absolute error exceeds: 0.005 on P(escape) (also vs
+   E[q^K]); KS > 0.03 on every escape and out-scatter output; 2% on the
+   absorbed share (as v2). These tolerances may be tightened from the v3.1
+   numbers, never loosened without Phani.
+6. **Event: a direct event head** (Linear + sigmoid, BCE). The
+   K-distribution head is the fallback only if gate3 shows an escape bias
+   the event head cannot remove after one round of fixes.
+7. **Data:** q drawn with log(1 - q) uniform on [log 1e-3, log 0.5] (dense
+   near 1), plus q = 1 rows (they must reproduce v2: a parity check). R as
+   v2. Same size as v2 (about 40M rows), data hash in the interface commit.
+   **Balls are used only where q >= 0.5** (below that a step replaces under
+   2 collisions on average and cannot pay); plain MC otherwise.
+8. **Held out:** v2's `laws.held_out()` laws, plus every law and q of the
+   v3.0 test problems (mg2, mg8, mgreflector, mgmix): test-problem data
+   never trains a model.
+9. **Families:** cVAE and nflow first (the two accepted at v2), same
+   fairness rules (same data and split, weights within +/-20%, same step
+   budget, 2 seeds).
+10. **Success bar for v3.4:** gate3 pass + mgcheck pass on every v3.0
+    problem with `network`. Speed is measured and reported in v3.5 (FOM vs
+    our plain MC and vs OpenMC), not a v3.4 condition.
+11. **GPU:** CPU accuracy first. GPU timing in v3.5, as in v2 (gpubench).
+12. **Design A trigger:** decision 1's collisions condition fails, or gate3
+    escape bias persists after the fallback in decision 6. Either way stop
+    and take it to Phani; do not switch designs alone.
+13. (Mesh priority: covered by decision 2.)
+14. **OpenMC environment:** the LD_LIBRARY_PATH/LD_PRELOAD workaround for
+    the C API is machine-specific: document it in the run notes of the
+    local branch (README "local setup" lines), no repository script.
+
 ### 5.4 v3.3: model families (Development)
 
 - Architecture: shared trunk MLP on the 14 inputs -> h; event head (Linear,

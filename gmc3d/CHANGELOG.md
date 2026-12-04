@@ -7,6 +7,14 @@ tallies and the easy tally items, 1.2 sources, 1.3 multi-filter tallies,
 1.4 geometry, 1.5 the medium tally items; renumbered 29 Oct 2026); the
 last counts pushes within it.
 
+## v2.2.7 (4 Dec 2026): v3.2 decisions in the blueprint
+
+No code change. `V3_BLUEPRINT.md` section 5.3a records the v3.2 decisions
+(Phani asked Innovation to take them): conditional go for Design B, mesh
+cap now with a q-axis profile table later (no walk-point output), the
+interface v3 output layout, gate3 tolerances, data ranges, held-out sets,
+families, success bar, Design A trigger. GAPS.md is unchanged.
+
 ## v2.2.6 (3 Dec 2026): blueprint version check
 
 No code change. The blueprint's start-up check now expects `VERSION` 2.2.6
